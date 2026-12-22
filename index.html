@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nguyen Duc Minh, data science and AI</title>
+<meta name="description" content="Portfolio of Nguyen Duc Minh, MSc student in AI Systems in Paris: Vietnamese NLP research, data and machine learning projects.">
+<meta property="og:title" content="Nguyen Duc Minh, data science and AI">
+<meta property="og:url" content="https://deukmin.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3b40'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='19' fill='%23bddad5'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#13262a);--ink:light-dark(#1d3136,#e4eeed);--soft:light-dark(#4f666a,#a9c0c0);--hot:light-dark(#bddad5,#8db7b1);--deep:#1f3b40;--link:light-dark(#1f6b6a,#a3d5ce);--line:light-dark(#1d313622,#e4eeed2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h3{font-size:clamp(23px,3vw,31px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+a{color:var(--link);font-weight:500;text-underline-offset:4px}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{padding-block:clamp(52px,8vw,96px)}small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{background:var(--hot);color:var(--deep)}header a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:14px}nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}
+#dots{display:block;width:100%;height:clamp(170px,37vw,430px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:12px 48px}
+.intro h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.intro p{font-size:17px}.intro .b{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--deep);color:#fff!important;text-decoration:none}.btn.o{background:none;color:var(--deep)!important;box-shadow:inset 0 0 0 2px var(--deep)}
+.cap{font-size:14px;padding-bottom:18px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="w">
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<canvas id="dots" role="img" aria-label="The name Minh drawn with 10,000 dots"></canvas>
+<p class="cap">10,000 dots, one for each question in the Vietnamese mental health dataset I co-authored.</p>
+<div class="intro"><h1>Nguyễn Đức Minh builds with data, from raw tables to working apps.</h1>
+<div><p>MSc student in Artificial Intelligence Systems at EPITA, Paris. Looking for a data science or machine learning internship in France from early 2027.</p>
+<div class="b"><a class="btn" href="#contact">Get in touch</a><a class="btn o" href="https://github.com/DeukMin">GitHub</a></div></div></div>
+</div></header>
+
+<style>
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center;padding-block:44px;border-top:1px solid var(--line)}
+#work h2{margin-bottom:36px}.p p{margin-top:14px;max-width:62ch}.p .t{color:var(--soft);font-size:15px}
+.fig{background:var(--deep);color:#fff;border-radius:20px;padding:clamp(20px,3vw,34px)}.fig small{color:#c2d6d6}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff2b}.row b{font-variant-numeric:tabular-nums}
+.pay{margin:16px 0;background:var(--hot);color:var(--deep);border-radius:14px;padding:14px 16px;font-weight:700}
+.st{list-style:none;margin:0;padding:0}.st li{padding:13px 16px;border-radius:12px;background:#ffffff14;margin-bottom:20px;position:relative}
+.st li:not(:last-child)::after{content:"";position:absolute;left:28px;bottom:-20px;height:20px;border-left:2px solid #ffffff66}
+.st .me{background:var(--hot);color:var(--deep);font-weight:700}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:7px 0}.bar i{display:block;height:20px;border-radius:5px;background:var(--hot)}.bar b{font-variant-numeric:tabular-nums;text-align:end}.fig h4{margin:0 0 12px;font-size:17px;line-height:1.35}.fig small{display:block;margin-top:14px}
+@media(max-width:760px){.p{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work"><div class="w"><h2>Selected work</h2>
+<div class="p"><div><h3>Reading emotion in Vietnamese messages</h3>
+<p>My bachelor's thesis helps mental health professionals prepare for a first consultation. I fine-tuned ViSoBERT to recognise seven emotions in social media text. Filtering out noisy training examples and adding new ones for rare emotions brought it to 76.9% accuracy and 75.3% macro-F1 on the UIT-VSMEC test set.</p>
+<p>I then built a working chatbot prototype around the model. It scores intent with a keyword lexicon, retrieves its answers from the VMHQA dataset, raises risk alerts and gives the therapist a dashboard. A clinical psychologist reviewed the design; it has not been tested with patients.</p>
+<p class="t">PyTorch, Hugging Face, ChromaDB, Gemma 3 with Ollama. 2026.</p></div>
+<div class="fig"><h4>Sadness is the easiest emotion to detect, anger the hardest</h4><div class="bar"><span>Sadness</span><i style="width:83.5%"></i><b>0.84</b></div><div class="bar"><span>Enjoyment</span><i style="width:81.2%"></i><b>0.81</b></div><div class="bar"><span>Fear</span><i style="width:78.3%"></i><b>0.78</b></div><div class="bar"><span>Disgust</span><i style="width:74.6%"></i><b>0.75</b></div><div class="bar"><span>Other</span><i style="width:72.1%"></i><b>0.72</b></div><div class="bar"><span>Surprise</span><i style="width:68.8%"></i><b>0.69</b></div><div class="bar"><span>Anger</span><i style="width:68.4%"></i><b>0.68</b></div><small>F1 score per class on 693 test messages. 1.00 is perfect.</small></div></div>
+
+<div class="p"><div><h3>Homie keeps a flatshare fair</h3>
+<p>A web app for students sharing a home in France: shopping list, shared expenses, utility bills, chores and house votes, in English, French, Vietnamese and Chinese.</p>
+<p>I set the rules it runs on. Changes to rent or bills need every housemate's approval, and a debt only clears once the receiver confirms the transfer. Each house's data is isolated with row-level security. I built it with AI-assisted development.</p>
+<p class="t">Next.js, TypeScript, Supabase, PostgreSQL. December 2026.</p>
+<p><a href="https://homie-ten-phi.vercel.app">Open Homie</a></p></div>
+<div class="fig"><div class="row"><span>Groceries, paid by Lan</span><b>€48.00</b></div><div class="row"><span>Internet, paid by Hugo</span><b>€30.00</b></div><div class="row"><span>Cleaning supplies, paid by Lan</span><b>€12.00</b></div>
+<div class="row"><span>Share for each of 3 housemates</span><b>€30.00</b></div>
+<div class="pay">Inès pays Lan €30.00</div><small>Illustrated example of a month-end settlement, with invented names and amounts.</small></div></div>
+
+<div class="p"><div><h3>Fraud detection, built for production</h3>
+<p>A four-person EPITA project on the PaySim mobile payments dataset. The aim is a full system around the model: data checks, scheduled predictions, an API and a web app.</p>
+<p>I own the Streamlit app for making and reviewing predictions, the tested scripts that sample and split the data, and the notebook that plants errors to test the quality checks. The first milestone was delivered in December 2026 with a placeholder model; the trained one comes next.</p>
+<p class="t">Python, Streamlit, FastAPI, Airflow, Docker. In progress.</p></div>
+<div class="fig"><ol class="st"><li class="me">Sample and split the transactions</li><li class="me">Inject errors to test the checks</li><li>Validate and ingest with Airflow</li><li>Predict through FastAPI</li><li class="me">Use and review in the web app</li></ol><small>Light green steps are my part.</small></div></div>
+
+<div class="p"><div><h3>Predicting floods in Ho Chi Minh City</h3>
+<p>A real-time prediction system that combines tide levels with discharge from upstream dams. I led the team's work as business analyst, covering system design and task allocation. We finished as 2nd runner-up.</p><p class="t">Hands-on AI 2025. November to December 2025.</p></div>
+<div><h3>Settling copyright disputes on a blockchain</h3>
+<p>An online court application that records who owns a digital work and keeps the evidence traceable. I was product owner, in charge of design and feature planning. We finished as 1st runner-up.</p><p class="t">Hackathon 2025: Solana Pragmatic. May to June 2025.</p></div></div>
+<div class="p"><div><h3>X-ray images through Spark</h3>
+<p>A big data pipeline that extracts, transforms and stores a Kaggle set of lung X-rays for COVID-19 detection.</p><p class="t">Python, Apache Spark. 2025.</p></div>
+<div><h3>A database for online exams</h3><p>A team project covering student records and exam data, from data flow design to query performance.</p><p class="t">SQL, relational modelling.</p></div></div>
+</div></section>
+
+<style>
+#research{background:var(--deep);color:#fff}#research a{color:#f0b795}#research p{max-width:66ch}
+.n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:36px}.n b{display:block;font-size:clamp(28px,6vw,64px);line-height:1;font-weight:800;color:var(--hot);letter-spacing:-.03em;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}#research h3{font-size:clamp(21px,2.2vw,25px)}.two p{margin-top:12px}#research small{color:#c2d6d6}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.n{gap:14px}.n span{font-size:14px;line-height:1.4;display:block}}
+</style>
+<section id="research"><div class="w"><h2>Research</h2>
+<div class="n"><div><b>10,000</b><span>multiple-choice questions in VMHQA</span></div><div><b>1,166</b><span>mental health subjects</span></div><div><b>8,599</b><span>supporting paragraphs</span></div></div>
+<div class="two"><div><h3>VMHQA, a Vietnamese mental health dataset</h3><p>A question answering dataset used to compare BERT-based models and large language models, with and without retrieval. I am third of five authors.</p><p><small>EAI Endorsed Transactions on Scalable Information Systems, 12(4), 2025.</small></p><p><a href="https://doi.org/10.4108/eetsis.7678">Read the paper</a></p></div>
+<div><h3>Do explanations survive outlier treatment?</h3><p>“Predictive Recovery and SHAP Preservation Under Outlier Treatment”. I am second author.</p><p><small>Submitted to Machine Learning (Springer) in December 2026, under review.</small></p></div>
+<div><h3>Forecasting air quality in tourist destinations</h3><p>“Forecasted modeling for air quality index in Vietnamese tourist destinations: leveraging deep learning approaches”. Student paper and poster with three co-authors.</p><p><small>CSET 2024, International University, VNU-HCM.</small></p></div></div>
+<p style="margin-top:36px"><small>I publish as Harius M. Nguyen. <a href="https://orcid.org/0009-0005-0373-539X">ORCID 0009-0005-0373-539X</a></small></p>
+</div></section>
+
+<style>
+.e{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 40px;padding-block:24px;border-top:1px solid var(--line)}.e h3{font-size:20px}.e p{margin-top:6px;max-width:66ch}.e time{color:var(--soft)}#experience h2{margin-bottom:32px}
+@media(max-width:640px){.e{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="w"><h2>Experience and education</h2>
+<div class="e"><time>Sept 2026 – Mar 2028</time><div><h3>MSc Artificial Intelligence Systems, EPITA</h3><p>Paris. Expected completion in March 2028.</p></div></div>
+<div class="e"><time>Oct 2024 – Apr 2025</time><div><h3>Business Analyst Intern, Membee Technology JSC</h3><p>Built real-time dashboards of purchasing trends and retention for the sales team, automated ETL pipelines in n8n with custom nodes and AI agents, and gathered requirements for the internal CRM.</p></div></div>
+<div class="e"><time>Nov 2023 – Apr 2026</time><div><h3>English Teaching Assistant, IELTS Giang Le</h3><p>Online. Planned lessons and taught learners of different ages and levels.</p></div></div>
+<div class="e"><time>Sept 2023 – Apr 2024</time><div><h3>Teaching Assistant, Database Management</h3><p>International University, VNU-HCM. Tutorials, grading and student support on SQL, ER modelling and normalisation.</p></div></div>
+<div class="e"><time>2022 – 2026</time><div><h3>BSc Data Science, International University, VNU-HCM</h3><p>Ho Chi Minh City. GPA 3.16/4.0. Led 70 volunteers for the 2024 IT Hackathon, which drew over 100 participants, and served on the CSE Youth Union committee from April 2023 to January 2025.</p></div></div>
+<div class="e"><time>Tools</time><div><p style="margin:0">Python, SQL, R, pandas, scikit-learn, PyTorch, Hugging Face, Spark, Tableau, Power BI, Streamlit, Docker, Git, n8n</p></div></div>
+<div class="e"><time>Languages</time><div><p style="margin:0">Vietnamese (native), English (IELTS 7.0), French (B1)</p></div></div>
+</div></section>
+
+<style>footer{background:var(--hot);color:var(--deep);padding-block:clamp(48px,8vw,90px)}footer a{color:inherit}footer .m{display:inline-block;font-size:clamp(19px,4.6vw,44px);font-weight:800;letter-spacing:-.02em;margin-block:18px;overflow-wrap:anywhere}footer .l{display:flex;flex-wrap:wrap;gap:4px 26px}footer .l a{padding-block:10px}</style>
+<footer id="contact"><div class="w"><p>Hiring a data or machine learning intern for 2027? Write to me.</p>
+<a class="m" href="mailto:nducminh.work@gmail.com">nducminh.work@gmail.com</a>
+<div class="l"><a href="https://www.linkedin.com/in/nguyen-duc-minh-atwork">LinkedIn</a><a href="https://github.com/DeukMin">GitHub</a><a href="https://orcid.org/0009-0005-0373-539X">ORCID</a></div></div></footer>
+
+<script>
+{
+const c=document.getElementById('dots');
+const draw=()=>{
+  const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!W)return;
+  c.width=W*d;c.height=H*d;
+  const o=document.createElement('canvas');o.width=W;o.height=H;
+  const g=o.getContext('2d',{willReadFrequently:true}),F=s=>`800 ${s}px "Be Vietnam Pro",system-ui,sans-serif`;
+  g.font=F(100);const s=Math.min(W/g.measureText('Minh').width*98,H*1.18);
+  g.font=F(s);g.textBaseline='alphabetic';g.fillText('Minh',0,H*.93);
+  const a=g.getImageData(0,0,W,H).data,p=[];
+  for(let i=0;i<W*H;i++)if(a[i*4+3]>128)p.push(i);
+  if(!p.length)return;
+  let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+  const x=c.getContext('2d');x.scale(d,d);
+  const q=Math.sqrt(p.length/10000)*.46;
+  for(let k=0;k<10000;k++){
+    const i=p[Math.floor((k+R())/10000*p.length)],u=R();
+    x.fillStyle=u<.8?'#1f3b40':u<.93?'#fff':'#e39a76';
+    x.beginPath();x.arc(i%W+R(),Math.floor(i/W)+R(),q*(.7+R()*.6),0,7);x.fill();
+  }
+};
+let w=0;const ro=new ResizeObserver(()=>{if(c.clientWidth!==w){w=c.clientWidth;draw()}});ro.observe(c);
+document.fonts?.load('800 100px "Be Vietnam Pro"','Minh').then(draw).catch(()=>{});
+}
+</script>
+</body></html>
