@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sân khấu K-pop 360° của riêng bạn</title>
+<meta name="description" content="Mô phỏng 3D sân khấu lễ trao giải K-pop trong mái vòm: tường LED, vòng halo 360°, đèn beam, laser, pháo, biển lightstick. Người xem điều khiển đèn, LED, cơ cấu, khán giả và máy quay, đi bộ hoặc bay quanh sân khấu bằng WASD, bật nhạc có sẵn, tải nhạc riêng hoặc dán link YouTube để sân khấu nghe qua micro và tự đạo diễn. Tên khác: stage simulator, light show, VJ, K-pop concert.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sân khấu K-pop 360° của riêng bạn">
+<meta property="og:description" content="Chọn bài hát của bạn, đèn, LED và biển lightstick tự chạy theo nhạc. Mở là xem, không cần cài.">
+<meta property="og:url" content="https://deukmin.github.io/san-khau-360/">
+<meta property="og:image" content="https://deukmin.github.io/san-khau-360/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="app">
+  <main id="view">
+    <canvas id="stage" aria-label="Sân khấu 3D. Kéo để xoay, cuộn để phóng to."></canvas>
+    <div id="top">
+      <button id="mybtn" class="ghost" type="button" title="Dán link YouTube, chọn tệp video hoặc nhạc"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Nhạc của bạn</span></button>
+      <button id="hide" class="ghost" type="button" title="Ẩn hoặc hiện bàn điều khiển (H)"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 14h16"/></svg><span>Ẩn bàn điều khiển</span></button>
+      <button id="full" class="ghost" type="button" title="Toàn màn hình (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="help" class="ghost" type="button" title="Phím tắt (?)"><svg viewBox="0 0 24 24"><path d="M9 9.2a3 3 0 1 1 4.4 2.7c-.9.5-1.4 1.1-1.4 2.1M12 17.4v.2"/></svg></button>
+    </div>
+    <section id="intro">
+      <h1>Byeol Music Awards</h1>
+      <p>Chọn bài hát của bạn, rồi xem cả sân khấu, dàn đèn và biển lightstick diễn theo.</p>
+      <div class="go"><button id="start" type="button" disabled><i></i><span>Đang dựng sân khấu</span></button>
+      <button id="own" type="button">Dùng nhạc của bạn</button>
+      <label class="tick"><input type="checkbox" id="safe"><span>Giảm chớp sáng</span></label></div>
+      <p class="note">Buổi diễn có ánh sáng nhấp nháy mạnh. Dự án của fan, không thuộc công ty hay lễ trao giải nào.</p>
+    </section>
+    <div id="stick" aria-hidden="true"><i></i></div>
+    <div id="lift" hidden><button type="button" aria-label="Bay lên"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button type="button" aria-label="Hạ xuống"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+    <div id="roam" role="group" aria-label="Di chuyển trong sân khấu" hidden><button id="fly" type="button">Bay</button><button id="walk" type="button">Đi bộ</button><button id="grab" type="button" class="plain">Nhìn bằng chuột</button><button id="leave" type="button" class="plain">Máy quay tự động</button></div>
+    <div id="toast" role="status"></div>
+  </main>
+  <div id="yt" hidden><div class="bar"><b></b><button type="button" class="size" title="Đổi cỡ khung video" aria-label="Đổi cỡ khung video"><svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></svg></button><button type="button" class="pin"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM14 5v14"/></svg></button><button type="button" class="shut" title="Đóng video" aria-label="Đóng video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="screen"></div></div>
+  <section id="dock" aria-label="Nhạc và timeline">
+    <div id="transport"></div>
+    <div id="line"><canvas id="wave"></canvas><div id="head"></div><div id="cuepop" hidden></div></div>
+  </section>
+  <aside id="panel" aria-label="Bàn điều khiển"><nav id="tabs" role="tablist"></nav><div id="held" hidden></div><div id="body"></div></aside>
+  <section id="fx" aria-label="Hiệu ứng tức thời"></section>
+</div>
+<dialog id="keys"></dialog>
+<dialog id="mine" aria-label="Nhạc của bạn"></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
