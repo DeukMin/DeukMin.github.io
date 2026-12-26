@@ -160,5 +160,12 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 <script src="js/story.js"></script>
 <script src="js/menace.js"></script>
 <script src="js/main.js"></script>
+<script>
+// Máy không có WebGL thì game không dựng được cảnh: báo cho người chơi thay vì đứng yên.
+if (document.getElementById('bStart').disabled) {
+  document.getElementById('tagline').textContent = t2('Trình duyệt này không chạy được đồ họa 3D (WebGL). Hãy mở bằng Chrome, Safari hoặc Firefox bản mới, hoặc bật tăng tốc phần cứng trong phần cài đặt.', 'This browser cannot run 3D graphics (WebGL). Try a recent version of Chrome, Safari or Firefox, or turn on hardware acceleration in its settings.');
+  document.querySelector('#title footer').hidden = true;
+}
+</script>
 </body>
 </html>
