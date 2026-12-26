@@ -282,7 +282,7 @@ dialog .hint{color:var(--mute);font-size:14.5px;margin-bottom:14px}
 <script>window.FONTS_LATER='https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Be+Vietnam+Pro:wght@800&family=Big+Shoulders+Display:wght@700;900&display=swap';
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cast [data-role]');if(!b||window.byeol)return;window.tapped=b.dataset.role;document.querySelectorAll('#cast .wait').forEach(function(x){x.classList.remove('wait')});b.classList.add('wait');if(!window.tapAudio)try{var A=window.AudioContext||window.webkitAudioContext;window.tapAudio=new A({latencyHint:'playback'});window.tapAudio.resume()}catch(x){}});
 function lost(){var l=document.getElementById('lead');l.hidden=false;l.textContent='Chưa tải được sân khấu. Kiểm tra mạng rồi tải lại trang.'}</script>
-<script type="module" src="app.js?v=56c4fa9a" onerror="lost()"></script>
+<script type="module" src="app.js?v=c004c2d0" onerror="lost()"></script>
 </head>
 <body>
 <div id="app" class="solo">
