@@ -302,7 +302,7 @@ dialog .hint{color:var(--mute);font-size:14.5px;margin-bottom:14px}
 <script>window.FONTS_LATER='https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Be+Vietnam+Pro:wght@800&family=Big+Shoulders+Display:wght@700;900&display=swap';
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cast [data-role]');if(!b||window.byeol)return;window.tapped=b.dataset.role;document.querySelectorAll('#cast .wait').forEach(function(x){x.classList.remove('wait')});b.classList.add('wait');if(!window.tapAudio)try{var A=window.AudioContext||window.webkitAudioContext;window.tapAudio=new A({latencyHint:'playback'});window.tapAudio.resume()}catch(x){}});
 function lost(){var l=document.getElementById('lead'),t={vi:'Chưa tải được sân khấu. Kiểm tra mạng rồi tải lại trang.',en:'The stage did not load. Check your connection and reload the page.',ko:'무대를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요.'};document.getElementById('intro').classList.remove('ask');l.hidden=false;l.textContent=t[window.LANG]||t.vi+' '+t.en}</script>
-<script type="module" src="app.js?v=987b936d" onerror="lost()"></script>
+<script type="module" src="app.js?v=1b8489aa" onerror="lost()"></script>
 </head>
 <body>
 <div id="app" class="solo">
