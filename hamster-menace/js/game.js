@@ -320,10 +320,10 @@ function setTier(n) { tier = clamp(n, 0, TIERS.length - 1); renderer.setPixelRat
 if (Stage.touch) renderer.shadowMap.autoUpdate = false; setTier(0);
 // Tự chỉnh theo tốc độ thật. Hạ hết cỡ mà không nhanh hơn thì không phải do độ nét (máy tự khóa 30 hình để tiết kiệm pin chẳng hạn): trả lại nét cũ.
 // Chạy mượt lâu thì nâng dần lên lại, mức nào đã chậm hai lần thì thôi hẳn.
-const LIM = Stage.touch ? .0225 : .0265; let s0 = 0, lim = LIM, retry = 1;
+const LIM = Stage.touch ? .0225 : .0265; let s0 = 0, lim = LIM, retry = 1, locks = 0;
 function tune(raw) {
   if (raw >= .4) { frames = 0; slow = 0; return; } slow = lerp(slow || raw, raw, .06); if (++frames < 46) return; const n = TIERS.length - 1;
-  if (slow > lim) { if (tier < n) { if (!tier) s0 = slow; fails[tier]++; setTier(tier + 1); } else if (frames === 46 && slow > s0 * .88) { if (Math.abs(slow - 1 / 30) < .001) retry = 0; lim = Math.max(.037, slow * 1.15); fails.fill(0); setTier(0); } else return; } else if (lim > LIM && retry && frames > 900) { retry = 0; lim = LIM; }
+  if (slow > lim) { if (tier < n) { if (!tier) s0 = slow; fails[tier]++; setTier(tier + 1); } else if (frames === 46 && (slow > s0 * .88 || (Math.abs(slow - 1 / 30) < .001 && !locks++))) { if (Math.abs(slow - 1 / 30) < .001) retry = 0; lim = Math.max(.037, slow * 1.15); fails.fill(0); setTier(0); } else return; } else if (lim > LIM && retry && frames > 900) { retry = 0; lim = LIM; }
   else if (tier > 0 && fails[tier - 1] < 2 && slow < .0185 && frames > (slow < .0125 ? 160 : 400)) setTier(tier - 1); else return; frames = 0; slow = 0;
 }
 function frame(now) {
