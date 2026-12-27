@@ -47,5 +47,5 @@ const Snd = (() => {
       beat++; nextT += sp;
     }
   }, 90);
-  return Object.assign(S, { init, music: m => mode = m, setMute: m => { muted = m; if (master) master.gain.value = m ? 0 : .5; if (m) S.hum(false); }, get muted() { return muted; } });
+  return Object.assign(S, { init, wake: () => { if (ac && ac.state !== 'running') ac.resume?.(); }, sleep: () => ac?.suspend?.(), music: m => mode = m, setMute: m => { muted = m; if (master) master.gain.value = m ? 0 : .5; if (m) S.hum(false); }, get muted() { return muted; } });
 })();

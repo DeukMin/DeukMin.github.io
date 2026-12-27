@@ -56,15 +56,15 @@ const woodTex = (base, dark, rep, planks = 0) => canvasTex(512, 512, (c, w, h) =
 /* ---- Lông: nhiều lớp vỏ mỏng vẽ bằng 1 InstancedMesh ---- */
 const _m4 = new THREE.Matrix4(), LOW = matchMedia('(pointer:coarse)').matches; // điện thoại: bớt lớp lông cho nhẹ
 function fur(geo, paint, { len = .1, dens = 24, shells = 18 } = {}) {
-  if (LOW) shells = Math.ceil(shells * .65);
+  if (LOW) shells = Math.ceil(shells * .65); const uS = { value: 1 / shells };
   const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color(), v = V();
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.set(paint(v)); col.set([c.r, c.g, c.b], i * 3); }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const m = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true });
   const f = n => Number(n).toFixed(4);
   m.onBeforeCompile = s => {
-    s.vertexShader = 'varying float vSh; varying vec3 vPo;\n' + s.vertexShader.replace('#include <begin_vertex>',
-      `float sh=float(gl_InstanceID)/${f(shells)}; vSh=sh; vPo=position; vec3 transformed=position+normal*sh*${f(len)}; transformed.y-=sh*sh*${f(len * .45)};`);
+    s.uniforms.uSh = uS; s.vertexShader = 'uniform float uSh; varying float vSh; varying vec3 vPo;\n' + s.vertexShader.replace('#include <begin_vertex>',
+      `float sh=float(gl_InstanceID)*uSh; vSh=sh; vPo=position; vec3 transformed=position+normal*sh*${f(len)}; transformed.y-=sh*sh*${f(len * .45)};`);
     s.fragmentShader = 'varying float vSh; varying vec3 vPo;\nfloat hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n' + s.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
        vec3 q=vPo*${f(dens)}; float r=hs(floor(q)); vec3 fq=fract(q)-.5;
@@ -76,7 +76,7 @@ function fur(geo, paint, { len = .1, dens = 24, shells = 18 } = {}) {
   for (let i = 0; i < shells; i++) im.setMatrixAt(i, _m4.identity());
   im.frustumCulled = false; im.castShadow = false; im.receiveShadow = true;
   const sh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sh.castShadow = true;
-  const g = group(im, sh); g.fur = im; return g;
+  const g = group(im, sh); g.fur = im; g.lod = k => { const n = Math.max(4, Math.round(shells * k)); if (im.count !== n) { im.count = n; uS.value = 1 / n; } }; return g; // lod: đứng xa thì bớt lớp lông
 }
 const ell = (x, y, z, w = 36, h = 28) => { const g = new THREE.SphereGeometry(1, w, h); g.scale(x, y, z); g.computeVertexNormals(); const n = g.attributes.normal, p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = V(p.getX(i) / x / x, p.getY(i) / y / y, p.getZ(i) / z / z).normalize(); n.setXYZ(i, v.x, v.y, v.z); } return g; };
 const seg = (a, b, r, m) => { const d = b.clone().sub(a), o = mesh(G_.cyl(r, r, d.length(), 6), m); o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return o; };
@@ -117,6 +117,7 @@ function makeHamster() {
   const furs = [b, h, ...cheeks].map(g => g.fur.material), cW = new THREE.Color(0xffffff), cG = new THREE.Color(0x8fce5a), cR = new THREE.Color(0xff9a80);
   const hatSlot = group(); hatSlot.position.set(0, .44, 0); head.add(hatSlot);
   const o = { root, rig, body, head, cheeks, hatSlot, held, tint: 0, tintTo: 0, red: 0, eatT: 0, t: rand(9), cheekV: 0, pose: 'idle', face: 'open', speed: 0, blink: 2, squash: 1, wig: 0 };
+  o.lod = k => { for (const g of [b, h, ...cheeks]) g.lod(k); };
   o.update = dt => {
     o.t += dt; const t = o.t, run = clamp(o.speed / 7, 0, 1.4);
     o.blink -= dt; if (o.blink < -.13) o.blink = rand(1.5, 4.5);
@@ -192,8 +193,8 @@ function makeHuman({ hair = 0x2a1b18, hoodie = 0x1fa79a, skin = C.skin, glasses 
   const surf = (x, y) => { const k = kx(y); return 5.4 * k * Math.sqrt(Math.max(.04, 1 - (y / 6.1) ** 2 - (x / (5.6 * k)) ** 2)); };
   const blush = mat(0xff8d78, { transparent: true, opacity: .5 }); for (const s of [-1, 1]) { const e = group(mesh(ell(.75, 1.5, 1.2, 18, 14), sk), mesh(ell(.4, .95, .8, 14, 10), mat(0xe8a57f), s * .42, 0, .25, false)); e.position.set(s * 5.5, -.4, .1); head.add(e); const bl = mesh(ell(1.05, .6, .2, 16, 10), blush, s * 3.35, -2.05, surf(3.35, -2.05) - .02, false); bl.rotation.y = s * .6; head.add(bl); }
   // tóc
-  const cap = mesh(new THREE.SphereGeometry(1, 40, 24, 0, PI * 2, 0, PI * .53), hm, 0, .75, -.7); cap.scale.set(6.15, 6.3, 6); cap.rotation.x = -.38; head.add(cap);
-  const tuft = (x, y, z, r, l, rx, rz) => { const c = mesh(ell(r, l, r * .8, 14, 10), hm, x, y, z); c.rotation.set(rx, 0, rz); head.add(c); return c; };
+  const cap = mesh(new THREE.SphereGeometry(1, 40, 24, 0, PI * 2, 0, PI * .53), hm, 0, .75, -.7); cap.scale.set(6.15, 6.3, 6); cap.rotation.x = -.38; head.add(cap); const hairs = [cap];
+  const tuft = (x, y, z, r, l, rx, rz) => { const c = mesh(ell(r, l, r * .8, 14, 10), hm, x, y, z); c.rotation.set(rx, 0, rz); head.add(c); hairs.push(c); return c; };
   if (style !== 'mom') [[-4, 4.1, 3, 1.3, 2.3, -.5, .9], [-2, 5, 3.9, 1.3, 2.5, -.7, .5], [.4, 5.2, 4.1, 1.4, 2.4, -.8, -.2], [2.6, 4.9, 3.6, 1.3, 2.4, -.7, -.7], [4.4, 3.8, 2.4, 1.2, 2.2, -.3, -1], [0, 7.2, -.5, .9, 2, .2, .4], [1.3, 7.1, -.8, .8, 1.8, .1, -.5], [-5.6, 1.6, .4, .9, 2.2, 0, .05], [5.6, 1.6, .4, .9, 2.2, 0, -.05]].forEach(a => tuft(...a));
   else for (let r = 0; r < 3; r++) for (let i = -2; i < 3; i++) { const c = mesh(G_.cyl(.95, .95, 2.1, 14), mat(0xff7da0), i * 2.3, 5.6 - Math.abs(i) * .75 - r * .1, 3.2 - r * 2.6 - Math.abs(i) * .5); c.position.y += (r === 1 ? .9 : r === 2 ? .3 : 0); c.rotation.z = PI / 2; head.add(c); }
   // mắt, mày
@@ -231,7 +232,7 @@ function makeHuman({ hair = 0x2a1b18, hoodie = 0x1fa79a, skin = C.skin, glasses 
     sleep: { h: V(-.6, 6.7, -15.6), r: [.12, .1, .95], t: V(4.6, 7.4, -21.4), tr: [.95, -.12, -.22] }, wake: { h: V(-.2, 10.4, -16.4), r: [.12, .05, .34], t: V(3, 6.6, -22), tr: [.62, -.06, -.1] }
   };
   const ph = mesh(G_.box(4.4, 8, .55, .3), mat(0x22252b, { roughness: .3 })); ph.add(mesh(G_.box(1.5, 1.5, .2, .1), mat(0x3a3f48), -1.1, 2.8, -.3), mesh(ell(.6, .6, .1, 16, 8), 0xff9fa6, .2, -1, -.3)); ph.visible = false; root.add(ph);
-  const o = { root, head, torso, mood: 'happy', pose: 'away', act: null, talk: 0, look: V(), t: 0, POSE, bags, bub, peg, keysD, foam, gl, nod: 0, shake: 0, blink: 2, arms, hand: null, glMode: 'on', raise: 0, drool: 0, mugP: V(-22, -.6, -7), ph };
+  const o = { root, head, torso, hairs, gl, mood: 'happy', pose: 'away', act: null, talk: 0, look: V(), t: 0, POSE, bags, bub, peg, keysD, foam, gl, nod: 0, shake: 0, blink: 2, arms, hand: null, glMode: 'on', raise: 0, drool: 0, mugP: V(-22, -.6, -7), ph };
   // tư thế tay nghỉ: [x, y, z, rx, ry, rz, độ gập ngón] tính theo gốc người
   const HP = (s, H) => {
     const h = H, a = o.act, t = o.t; if (o.pose === 'away' || style === 'mom') return [s * 9.4, h.y - 27, h.z + 1, .2, 0, 0, .3];
